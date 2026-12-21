@@ -1,0 +1,17 @@
+services:
+  asterisk:
+    # タグは固定する。latestだと再現手順が将来壊れるため
+    image: andrius/asterisk:22
+    container_name: voip-lab-asterisk
+    restart: "no"
+    ports:
+      # SIP: かける・切るの合図
+      - "5060:5060/udp"
+      # RTP: 声そのもの。範囲は rtp.conf と一致させる
+      - "10000-10099:10000-10099/udp"
+    volumes:
+      # /etc/asterisk 全体を上書きすると既定設定が消えて起動に失敗しやすい。
+      # 触る3ファイルだけを個別に差し替える
+      - ./config/pjsip.conf:/etc/asterisk/pjsip.conf:ro
+      - ./config/extensions.conf:/etc/asterisk/extensions.conf:ro
+      - ./config/rtp.conf:/etc/asterisk/rtp.conf:ro

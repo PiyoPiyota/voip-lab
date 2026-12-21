@@ -1,0 +1,5 @@
+.env
+config/pjsip.conf
+*.log
+__pycache__/
+*.pyc

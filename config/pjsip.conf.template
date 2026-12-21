@@ -1,0 +1,55 @@
+; ===== VoIP内線ラボ: SIP設定 =====
+; endpoint = 電話機1台分の定義、auth = パスワード、aor = 登録先
+; この3点セットが内線1つ分
+
+[transport-udp]
+type = transport
+protocol = udp
+bind = 0.0.0.0:5060
+
+; ---- 内線1001 ----
+[1001]
+type = endpoint
+context = internal
+disallow = all
+allow = ulaw,alaw
+auth = 1001-auth
+aors = 1001
+; NAT越しでも声が戻るようにする3点セット
+force_rport = yes
+rewrite_contact = yes
+rtp_symmetric = yes
+direct_media = no
+
+[1001-auth]
+type = auth
+auth_type = userpass
+username = 1001
+password = __EXT1001_PASS__
+
+[1001]
+type = aor
+max_contacts = 1
+
+; ---- 内線1002 ----
+[1002]
+type = endpoint
+context = internal
+disallow = all
+allow = ulaw,alaw
+auth = 1002-auth
+aors = 1002
+force_rport = yes
+rewrite_contact = yes
+rtp_symmetric = yes
+direct_media = no
+
+[1002-auth]
+type = auth
+auth_type = userpass
+username = 1002
+password = __EXT1002_PASS__
+
+[1002]
+type = aor
+max_contacts = 1
